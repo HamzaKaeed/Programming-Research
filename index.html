@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neural Networks | Deep Learning</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#070b17;
+  --panel:#10182b;
+  --blue:#54a9ff;
+  --purple:#9b75ff;
+  --cyan:#48e4ed;
+  --text:#edf4ff;
+  --muted:#9baac2;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 7%;
+  background:rgba(7,11,23,.78);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(120,160,255,.12);
+}
+
+.logo{
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--blue);
+  font-size:18px;
+}
+
+.nav-links{
+  display:flex;
+  gap:27px;
+}
+
+.nav-links a{
+  color:#b8c6dd;
+  text-decoration:none;
+  font-size:12px;
+  transition:.3s;
+}
+
+.nav-links a:hover{color:var(--cyan)}
+
+.hero{
+  min-height:100vh;
+  padding:150px 8% 80px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:40px;
+  position:relative;
+}
+
+.tag{
+  display:inline-block;
+  border:1px solid #3978c766;
+  color:var(--cyan);
+  padding:8px 15px;
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:25px;
+}
+
+.hero h1{
+  font-size:clamp(38px,5vw,68px);
+  line-height:1.12;
+  font-weight:800;
+  letter-spacing:-2px;
+}
+
+.hero h1 span{
+  background:linear-gradient(90deg,var(--blue),var(--purple),var(--cyan));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  color:var(--muted);
+  margin-top:25px;
+  line-height:1.9;
+  max-width:480px;
+  font-size:15px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:14px;
+  margin-top:32px;
+}
+
+.btn{
+  padding:13px 22px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.primary{
+  color:#06101d;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+}
+
+.secondary{
+  color:white;
+  border:1px solid #445578;
+}
+
+.btn:hover{transform:translateY(-4px)}
+
+.network-art{
+  position:relative;
+  width:100%;
+  max-width:500px;
+  aspect-ratio:1;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.orbit{
+  position:absolute;
+  width:85%;
+  height:85%;
+  border:1px solid #54a9ff33;
+  border-radius:50%;
+  animation:rotate 25s linear infinite;
+}
+
+.orbit.two{
+  width:65%;
+  height:65%;
+  border-color:#9b75ff55;
+  animation-direction:reverse;
+}
+
+.orbit.three{
+  width:45%;
+  height:45%;
+  border-color:#48e4ed44;
+}
+
+.core{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  background:radial-gradient(circle,#65cfff,#6544cc 65%,#111b38);
+  box-shadow:0 0 35px #54a9ff99,0 0 100px #6544cc55;
+  animation:pulse 3s ease-in-out infinite;
+  z-index:2;
+}
+
+.node{
+  position:absolute;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 20px var(--cyan);
+  animation:pulse 2s infinite;
+}
+
+.node:nth-of-type(2){top:12%;left:40%}
+.node:nth-of-type(3){top:30%;right:7%;background:var(--purple)}
+.node:nth-of-type(4){bottom:20%;right:15%}
+.node:nth-of-type(5){bottom:10%;left:35%;background:var(--blue)}
+.node:nth-of-type(6){top:45%;left:7%;background:var(--purple)}
+
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes pulse{
+  0%,100%{transform:scale(.9);opacity:.7}
+  50%{transform:scale(1.2);opacity:1}
+}
+
+.section{
+  padding:110px 8%;
+  max-width:1450px;
+  margin:auto;
+}
+
+.section-head{
+  margin-bottom:50px;
+}
+
+.eyebrow{
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  margin-bottom:14px;
+}
+
+.section-title{
+  font-size:clamp(27px,4vw,42px);
+  font-weight:800;
+}
+
+.section-title span{color:var(--blue)}
+
+.placeholder{
+  min-height:170px;
+  border:1px dashed #5474a477;
+  border-radius:14px;
+  padding:28px;
+  background:rgba(16,24,43,.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#7487a6;
+  text-align:center;
+  transition:.4s;
+}
+
+.placeholder:hover{
+  border-color:var(--cyan);
+  background:#101e35;
+  box-shadow:0 0 30px #48e4ed12;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.card{
+  background:linear-gradient(145deg,#121e35,#0d1426);
+  border:1px solid #263c5d;
+  border-radius:16px;
+  padding:28px;
+  transition:.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card:before{
+  content:"";
+  position:absolute;
+  width:120px;
+  height:120px;
+  background:#54a9ff10;
+  filter:blur(40px);
+  right:-40px;
+  top:-40px;
+}
+
+.card:hover{
+  transform:translateY(-7px);
+  border-color:#54a9ff99;
+  box-shadow:0 15px 45px #0005;
+}
+
+.card-number{
+  font-size:12px;
+  color:var(--cyan);
+  letter-spacing:2px;
+  margin-bottom:18px;
+}
+
+.card h3{
+  font-size:20px;
+  margin-bottom:17px;
+}
+
+.card .placeholder{min-height:130px}
+
+.wide{grid-column:span 2}
+
+.brain-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.brain-box{
+  border-radius:18px;
+  padding:32px;
+  background:#10192d;
+  border:1px solid #334564;
+  min-height:260px;
+}
+
+.brain-box:first-child{border-top:3px solid var(--purple)}
+.brain-box:last-child{border-top:3px solid var(--cyan)}
+
+.brain-icon{
+  font-size:35px;
+  margin-bottom:22px;
+}
+
+.brain-box h3{margin-bottom:20px}
+
+.diagram-wrap{
+  border:1px solid #2b4264;
+  border-radius:20px;
+  background:radial-gradient(ellipse at center,#162747,#0c1425 75%);
+  padding:35px 15px;
+  overflow-x:auto;
+}
+
+.diagram{
+  min-width:650px;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  position:relative;
+  padding:25px 0;
+}
+
+.layer{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:17px;
+  z-index:2;
+}
+
+.layer-label{
+  color:#b8c9e5;
+  font-size:12px;
+  margin-bottom:12px;
+}
+
+.neuron{
+  width:27px;
+  height:27px;
+  border-radius:50%;
+  background:#287cda;
+  border:2px solid #8bcaff;
+  box-shadow:0 0 17px #288cff99;
+  animation:neuronGlow 2.5s infinite alternate;
+}
+
+.hidden .neuron{
+  background:#7348d8;
+  border-color:#c4a6ff;
+  box-shadow:0 0 17px #9b75ff88;
+}
+
+.output .neuron{
+  background:#079d8e;
+  border-color:#65f3d5;
+}
+
+@keyframes neuronGlow{
+  from{box-shadow:0 0 5px #54a9ff55}
+  to{box-shadow:0 0 22px #54a9ff}
+}
+
+.diagram-caption{
+  text-align:center;
+  color:#8094b4;
+  font-size:12px;
+  margin-top:22px;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.step{
+  border-top:2px solid var(--blue);
+  padding:23px 18px;
+  background:#111b2e;
+  border-radius:0 0 12px 12px;
+}
+
+.step span{
+  color:var(--cyan);
+  font-size:12px;
+}
+
+.step h3{font-size:16px;margin:12px 0}
+
+.references{
+  border:1px solid #263b59;
+  padding:30px;
+  border-radius:15px;
+  background:#10182b;
+}
+
+footer{
+  text-align:center;
+  padding:40px 15px;
+  border-top:1px solid #263550;
+  color:#7487a6;
+  font-size:12px;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  z-index:200;
+  width:0%;
+}
+
+@media(max-width:850px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero p{margin:20px auto}
+  .hero-buttons{justify-content:center}
+  .network-art{max-width:350px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+  .navbar{padding:17px 4%;flex-direction:column;gap:15px}
+  .nav-links{gap:12px;flex-wrap:wrap;justify-content:center}
+  .nav-links a{font-size:10px}
+  .hero{padding-top:170px}
+  .grid,.brain-grid{grid-template-columns:1fr}
+  .wide{grid-column:span 1}
+  .section{padding:75px 5%}
+  .steps{grid-template-columns:1fr 1fr}
+}
+
+
+/* Artificial Neural Network visualization inside Artificial Neurons */
+.neural-visual{
+  margin-top:28px;
+  padding:25px 15px;
+  border:1px solid #334c70;
+  border-radius:18px;
+  background:radial-gradient(ellipse at center,#162747,#0c1425 75%);
+  overflow:hidden;
+}
+.neural-visual h4{
+  text-align:center;
+  color:var(--cyan);
+  font-size:13px;
+  letter-spacing:1.5px;
+  margin-bottom:22px;
+}
+.neural-svg{display:block;width:100%;max-width:750px;height:auto;margin:auto;overflow:visible}
+.neural-svg .connection{stroke:#54a9ff;stroke-width:1.6;opacity:.38;fill:none}
+.neural-svg .neuron-node{stroke-width:2;animation:neuronPulse 2s infinite alternate}
+.neural-svg .input-node{fill:#287cda;stroke:#8bcaff}
+.neural-svg .hidden-node{fill:#7348d8;stroke:#c4a6ff}
+.neural-svg .output-node{fill:#079d8e;stroke:#65f3d5}
+.neural-svg text{fill:#dceaff;font-size:12px;font-weight:600;text-anchor:middle;letter-spacing:.5px}
+@keyframes neuronPulse{
+  from{filter:drop-shadow(0 0 2px #54a9ff)}
+  to{filter:drop-shadow(0 0 10px #54a9ff)}
+}
+.neural-caption{text-align:center;color:var(--muted);font-size:11px;line-height:1.8;margin-top:17px}
+.neural-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:18px;color:#b8c9e5;font-size:10px}
+.legend-item{display:flex;align-items:center;gap:7px}
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+@media(max-width:600px){
+  .neural-visual{padding:20px 8px}
+  .neural-svg text{font-size:10px}
+  .neural-legend{gap:10px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+<canvas id="particles"></canvas>
+
+<header class="navbar">
+  <div class="logo">NEURAL<span style="color:white">.LAB</span></div>
+  <nav class="nav-links">
+    <a href="#intro">INTRODUCTION</a>
+    <a href="#brain">BRAIN & ANNs</a>
+    <a href="#deep">DEEP LEARNING</a>
+    <a href="#architecture">NEURAL NETWORK LAYERS</a>
+    <a href="#role">PROGRAMMER'S ROLE</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="reveal">
+    <div class="tag">RESEARCH PROJECT / ARTIFICIAL INTELLIGENCE</div>
+    <h1>ARTIFICIAL<br><span>NEURAL NETWORKS</span></h1>
+    <p>[ Artificial Neural Networks (ANNs) are one of the most important technologies in modern Artificial Intelligence (AI). They are computational models inspired by the way the human brain processes information. These networks consist of interconnected units called neurons, which work together to analyze data, recognize patterns, and make predictions.
+Artificial Neural Networks play a major role in Deep Learning, a branch of machine learning that allows computers to learn complex patterns from large amounts of data. They are used in many applications, such as image recognition, speech processing, medical diagnosis, and self-driving technologies.
+Although neural networks are inspired by the human brain, they do not think or understand information in exactly the same way humans do. Their performance depends on algorithms, data, and the design choices made by programmers. ]</p>
+    <div class="hero-buttons">
+      <a href="#intro" class="btn primary">Explore Project ↗</a>
+      <a href="#architecture" class="btn secondary">View Architecture</a>
+    </div>
+  </div>
+
+  <div class="network-art reveal">
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="orbit three"></div>
+    <div class="core"></div>
+    <div class="node"></div>
+    <div class="node"></div>
+    <div class="node"></div>
+    <div class="node"></div>
+    <div class="node"></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="section" id="intro">
+  <div class="section-head reveal">
+    <div class="eyebrow">01 / INTRODUCTION</div>
+    <h2 class="section-title">The Science Behind <span>Neural Networks</span></h2>
+  </div>
+
+  <div class="grid">
+    <div class="card reveal">
+      <div class="card-number">01 — OVERVIEW</div>
+      <h3>Artificial Neural Networks</h3>
+      <div class="placeholder">Artificial Neural Networks are computer systems designed to process information in a way that is loosely inspired by biological neural networks. They are made up of many interconnected artificial neurons that work together to solve different problems.
+Each artificial neuron receives information, processes it using mathematical operations, and sends the result to other neurons. During this process, the network uses adjustable values called weights and biases to determine how important each input is.
+Neurons are usually organized into layers. Each layer has a specific role in processing information, allowing the network to gradually identify patterns and relationships within the data.
+Unlike traditional computer programs that follow fixed instructions, neural networks can learn from examples by adjusting their internal parameters during training. This makes them useful for solving complex tasks where finding patterns manually would be difficult.</div>
+    </div>
+    <div class="card reveal">
+      <div class="card-number">02 — CONCEPT</div>
+      <h3>How Neural Networks Work</h3>
+      <div class="placeholder">Neural networks learn through a process called training. During training, the network receives a large amount of data and produces predictions or outputs based on that information.
+The network compares its output with the expected answer and calculates the difference, known as the error or loss. It then adjusts its weights and biases to reduce this error.
+One of the most important techniques used in this process is called Backpropagation. It helps the network determine how its internal parameters should change to improve its predictions.
+This process is repeated many times until the network becomes better at performing the required task. The quality of learning depends on the training data, the network design, and the training process.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAIN -->
+<section class="section" id="brain">
+  <div class="section-head reveal">
+    <div class="eyebrow">02 / BIOLOGICAL INSPIRATION</div>
+    <h2 class="section-title">The Human Brain <span>vs Artificial Neurons</span></h2>
+  </div>
+
+  <div class="brain-grid">
+    <div class="brain-box reveal">
+      <div class="brain-icon">🧠</div>
+      <h3>Human Brain</h3>
+      <div class="placeholder">The human brain is one of the most complex organs in the human body. It acts as the control center of the nervous system, responsible for processing information, controlling movements, storing memories, and managing many important body functions.
+The brain contains billions of nerve cells that communicate with each other through electrical and chemical signals. These connections allow humans to learn from experiences, recognize objects, solve problems, make decisions, and interact with the world around them.
+Different regions of the brain perform different functions, but they work together as one highly connected system. Its ability to adapt and change through experience is known as Neuroplasticity.
+The human brain is the biological inspiration behind Artificial Neural Networks, although real brain activity is much more complex than the mathematical processes used in AI systems.</div>
+    </div>
+    <div class="brain-box reveal">
+      <div class="brain-icon">⚡</div>
+      <h3>Artificial Neurons</h3>
+      <div class="placeholder">Artificial Neurons are the basic processing units of Artificial Neural Networks. They are mathematical models inspired by biological neurons in the human brain, but they operate using calculations rather than biological signals.
+An artificial neuron receives one or more inputs, and each input is multiplied by a value called a Weight. The neuron then combines these values with an additional value called a Bias.
+The result is passed through a mathematical function known as an Activation Function, which determines the neuron's output. This output can then be sent to other neurons in the network.
+Artificial neurons work together in interconnected layers to process information, recognize patterns, and make predictions. During training, their weights and biases are adjusted to improve the network's performance.
+Main Components of an Artificial Neuron
+Inputs: The information received by the neuron.
+Weights: Values that determine the importance of each input.
+Bias: An additional value that helps adjust the neuron's output.
+Activation Function: Determines the final output of the neuron.
+Output: The result passed to the next layer or the final network output.</div>
+
+      <div class="neural-visual">
+        <h4>ARTIFICIAL NEURAL NETWORK STRUCTURE</h4>
+        <svg class="neural-svg" viewBox="0 0 700 330" role="img" aria-label="Diagram showing input layer, two hidden layers, and output layer connected by lines" xmlns="http://www.w3.org/2000/svg">
+          <g class="connection">
+            <path d="M100 90L275 65 M100 90L275 135 M100 90L275 205 M100 165L275 65 M100 165L275 135 M100 165L275 205 M100 240L275 65 M100 240L275 135 M100 240L275 205 M275 65L445 100 M275 65L445 190 M275 135L445 100 M275 135L445 190 M275 205L445 100 M275 205L445 190 M445 100L600 135 M445 100L600 205 M445 190L600 135 M445 190L600 205"/>
+          </g>
+          <g>
+            <circle class="neuron-node input-node" cx="100" cy="90" r="15"/><circle class="neuron-node input-node" cx="100" cy="165" r="15"/><circle class="neuron-node input-node" cx="100" cy="240" r="15"/>
+          </g>
+          <g>
+            <circle class="neuron-node hidden-node" cx="275" cy="65" r="15"/><circle class="neuron-node hidden-node" cx="275" cy="135" r="15"/><circle class="neuron-node hidden-node" cx="275" cy="205" r="15"/>
+          </g>
+          <g>
+            <circle class="neuron-node hidden-node" cx="445" cy="100" r="15"/><circle class="neuron-node hidden-node" cx="445" cy="190" r="15"/>
+          </g>
+          <g>
+            <circle class="neuron-node output-node" cx="600" cy="135" r="15"/><circle class="neuron-node output-node" cx="600" cy="205" r="15"/>
+          </g>
+          <text x="100" y="292">INPUT LAYER</text>
+          <text x="275" y="292">HIDDEN 1</text>
+          <text x="445" y="292">HIDDEN 2</text>
+          <text x="600" y="292">OUTPUT</text>
+        </svg>
+        <div class="neural-legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#287cda"></span>Input Neurons</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#7348d8"></span>Hidden Neurons</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#079d8e"></span>Output Neurons</div>
+        </div>
+        <div class="neural-caption">Information flows through interconnected artificial neurons, from the input layer to the final output layer.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:22px">
+    <div class="card-number">SCIENTIFIC COMPARISON</div>
+    <h3>Similarities & Limitations</h3>
+    <div class="placeholder">*Similarities Between the Human Brain and Artificial Neural Networks:
+   1-Information Processing: Both process information from different inputs.
+   2-Learning: Both can improve through learning and experience.
+   3-Connections: Both contain interconnected units that communicate.
+   4-Pattern Recognition: Both can recognize patterns in information.
+   5-Adaptation: Both can change their responses based on previous information.                                *Limitations of Artificial Neural Networks:
+   1-Data Dependency: They require large amounts of quality data for effective training.
+   2-High Computing Power: Training complex networks can require powerful computers.
+   3-Limited Understanding: They recognize patterns but do not understand information like humans.
+   4-Bias: Biased training data can lead to unfair or inaccurate results.
+   5-Lack of Transparency: It can be difficult to understand how some networks reach their decisions.
+   6-No Human Consciousness: Artificial neural networks do not possess human emotions or consciousness.</div>
+  </div>
+</section>
+
+<!-- DEEP LEARNING -->
+<section class="section" id="deep">
+  <div class="section-head reveal">
+    <div class="eyebrow">03 / MACHINE LEARNING</div>
+    <h2 class="section-title">Understanding <span>Deep Learning</span></h2>
+  </div>
+
+  <div class="grid">
+    <div class="card reveal">
+      <div class="card-number">01</div>
+      <h3>What Is Deep Learning?</h3>
+      <div class="placeholder">Deep Learning is a branch of Machine Learning that uses Artificial Neural Networks with multiple layers to learn complex patterns from large amounts of data.
+It allows computers to learn from examples and perform tasks such as image recognition, speech processing, language translation, and prediction.
+Deep Learning works by passing information through several layers of artificial neurons. Each layer learns different features from the data, helping the network understand increasingly complex patterns.
+Unlike traditional programming, where every step must be explicitly defined, Deep Learning systems learn patterns automatically during training.</div>
+    </div>
+    <div class="card reveal">
+      <div class="card-number">02</div>
+      <h3>Learning From Data</h3>
+      <div class="placeholder">Learning from Data is the process through which Artificial Neural Networks learn patterns and relationships from examples instead of following only fixed instructions.
+During this process, the network analyzes training data, makes predictions, compares its results with the expected answers, and adjusts its internal parameters to improve its performance.
+Main Steps of Learning from Data:
+1-Data Collection: Gathering information for training.
+2-Data Preparation: Organizing and cleaning the data.
+3-Training: Feeding data into the neural network.
+4-Error Calculation: Measuring the difference between predictions and expected results.
+5-Parameter Adjustment: Updating weights and biases to reduce errors.
+6-Testing: Evaluating the network using new data it has not seen before.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="section" id="architecture">
+  <div class="section-head reveal">
+    <div class="eyebrow">04 / NETWORK ARCHITECTURE</div>
+    <h2 class="section-title">Inside a <span>Neural Network</span></h2>
+  </div>
+
+  <div class="diagram-wrap reveal">
+    <div class="diagram">
+      <div class="layer">
+        <div class="layer-label">INPUT LAYER</div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+      </div>
+
+      <div class="layer hidden">
+        <div class="layer-label">HIDDEN LAYER 1</div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+      </div>
+
+      <div class="layer hidden">
+        <div class="layer-label">HIDDEN LAYER 2</div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+      </div>
+
+      <div class="layer output">
+        <div class="layer-label">OUTPUT LAYER</div>
+        <div class="neuron"></div>
+        <div class="neuron"></div>
+      </div>
+    </div>
+    <div class="diagram-caption">SIMPLIFIED NEURAL NETWORK ARCHITECTURE</div>
+  </div>
+
+  <div class="grid" style="margin-top:25px">
+    <div class="card reveal">
+      <h3>Input Layer</h3>
+      <div class="placeholder">The Input Layer is the first layer of the neural network. It receives the initial data and passes it to the next layer for processing.
+Data Reception: Receives information from the dataset.
+Input Features: Represents the characteristics of the input data.
+Data Transmission: Sends the information to the hidden layers.</div>
+    </div>
+    <div class="card reveal">
+      <h3>Hidden Layers</h3>
+      <div class="placeholder">Hidden Layers are located between the input and output layers. They process information and learn complex patterns using weights, biases, and activation functions.
+Processing: Performs mathematical calculations on incoming data.
+Feature Extraction: Identifies important patterns and relationships.
+Learning: Helps the network learn complex representations of data.</div>
+    </div>
+    <div class="card wide reveal">
+      <h3>Output Layer</h3>
+      <div class="placeholder">The Output Layer is the final layer of the network. It produces the final result based on the information processed by the previous layers.
+Final Prediction: Generates the network's prediction or result.
+Classification: Can identify categories, such as cats or dogs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMER -->
+<section class="section" id="role">
+  <div class="section-head reveal">
+    <div class="eyebrow">05 / HUMAN CONTRIBUTION</div>
+    <h2 class="section-title">The Programmer's <span>Role</span></h2>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <span>STEP 01</span>
+      <h3>Design</h3>
+      <div class="placeholder">Programmers design the structure of the neural network and decide how it will work:
+1-Layer Selection: Choosing the number of layers.
+2-Neuron Configuration: Determining the number of neurons in each layer.
+3-Algorithm Selection: Choosing suitable learning algorithms.
+4-Architecture: Designing how neurons are connected.</div>
+    </div>
+    <div class="step reveal">
+      <span>STEP 02</span>
+      <h3>Data Preparation</h3>
+      <div class="placeholder">Programmers prepare the data to make it suitable for training:
+1-Data Collection: Gathering relevant data.
+2-Data Cleaning: Removing errors and duplicate information.
+3-Data Organization: Arranging data into suitable formats.
+4-Data Splitting: Dividing data into training, validation, and testing sets.</div>
+    </div>
+    <div class="step reveal">
+      <span>STEP 03</span>
+      <h3>Training</h3>
+      <div class="placeholder">Programmers train the network to help it learn patterns from data:
+1-Feeding Data: Providing training examples to the network.
+2-Error Calculation: Measuring prediction errors.
+3-Weight Adjustment: Updating weights and biases.
+4-Optimization: Improving learning performance.</div>
+    </div>
+    <div class="step reveal">
+      <span>STEP 04</span>
+      <h3>Evaluation</h3>
+      <div class="placeholder">Programmers evaluate the network to measure its performance and accuracy:
+1-Testing: Using new data to test the network.
+2-Accuracy Measurement: Checking how many predictions are correct.
+3-Error Analysis: Identifying mistakes and weaknesses.
+4-Improvement: Adjusting the model to achieve better results.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIMITATIONS -->
+<section class="section" id="limitations">
+  <div class="section-head reveal">
+    <div class="eyebrow">06 / CRITICAL THINKING</div>
+    <h2 class="section-title">Limitations & <span>Challenges</span></h2>
+  </div>
+  <div class="card reveal">
+    <div class="placeholder" style="min-height:220px">
+      Despite their powerful capabilities, Artificial Neural Networks face several limitations and challenges:
+1-Data Dependency: They require large amounts of high-quality data.
+2-High Computing Power: Complex networks need significant computational resources.
+3-Overfitting: A network may perform well on training data but poorly on new data.
+4-Lack of Transparency: Understanding how a network makes decisions can be difficult.
+5-Bias: Biased training data can produce unfair results.
+6-Time Consumption: Training complex networks can take a long time.
+7-Limited Understanding: They recognize patterns but do not understand information like humans.
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="section" id="references">
+  <div class="section-head reveal">
+    <div class="eyebrow">07 / SOURCES</div>
+    <h2 class="section-title">Scientific <span>References</span></h2>
+  </div>
+  <div class="references reveal">
+    <div class="placeholder">ADD YOUR BOOKS, PAPERS AND TRUSTED SOURCES HERE</div>
+  </div>
+</section>
+
+<footer>
+  <p>NEURAL.LAB — ARTIFICIAL INTELLIGENCE RESEARCH PROJECT</p>
+  <p style="margin-top:10px">DEEP LEARNING • NEURAL NETWORKS • SCIENCE</p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Reading progress
+window.addEventListener('scroll',()=>{
+  const total=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('progress').style.width=
+    (window.scrollY/total*100)+'%';
+});
+
+// Animated background particles
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let particles=[];
+
+function resize(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  particles=Array.from({length:65},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    vx:(Math.random()-.5)*.35,
+    vy:(Math.random()-.5)*.35,
+    r:Math.random()*1.8+.5
+  }));
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+
+    if(p.x<0||p.x>canvas.width)p.vx*=-1;
+    if(p.y<0||p.y>canvas.height)p.vy*=-1;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(90,170,255,.7)';
+    ctx.fill();
+
+    particles.slice(i+1).forEach(q=>{
+      const dx=p.x-q.x;
+      const dy=p.y-q.y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+
+      if(d<125){
+        ctx.beginPath();
+        ctx.moveTo(p.x,p.y);
+        ctx.lineTo(q.x,q.y);
+        ctx.strokeStyle=`rgba(84,169,255,${.14*(1-d/125)})`;
+        ctx.stroke();
+      }
+    });
+  });
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize',resize);
+resize();
+animate();
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
